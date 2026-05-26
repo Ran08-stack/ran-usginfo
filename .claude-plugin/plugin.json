@@ -1,0 +1,12 @@
+{
+  "name": "cc-statusline-plus",
+  "version": "0.1.0",
+  "description": "Claude Code statusline with both context % and plan-usage % (5h block) in one bar. Auto-refreshes via hook.",
+  "author": {
+    "name": "TheD3rkPanda"
+  },
+  "homepage": "https://github.com/TheD3rkPanda/cc-statusline-plus",
+  "license": "MIT",
+  "keywords": ["claude-code", "statusline", "ccusage", "plan-usage", "context"],
+  "hooks": "./hooks/hooks.json"
+}
