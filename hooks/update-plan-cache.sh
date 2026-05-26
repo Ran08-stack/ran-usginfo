@@ -1,8 +1,8 @@
-﻿#!/usr/bin/env bash
-# Refresh ~/.claude/ran-gauge/plan-cache.json from `ccusage blocks --active --json`.
+#!/usr/bin/env bash
+# Refresh ~/.claude/ran-usginfo/plan-cache.json from `ccusage blocks --active --json`.
 set -u
 
-cache_dir="${HOME}/.claude/ran-gauge"
+cache_dir="${HOME}/.claude/ran-usginfo"
 cache_file="${cache_dir}/plan-cache.json"
 lock_file="${cache_dir}/.updating"
 cfg_file="${cache_dir}/config.json"

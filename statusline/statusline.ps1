@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'SilentlyContinue'
+$ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 $OutputEncoding = [System.Text.UTF8Encoding]::new()
 
@@ -58,7 +58,7 @@ if ($ctxTokens -gt 0) {
 }
 
 # ---------- Plan usage from cache (written by hook) ----------
-$cacheFile = Join-Path $env:USERPROFILE '.claude\ran-gauge\plan-cache.json'
+$cacheFile = Join-Path $env:USERPROFILE '.claude\ran-usginfo\plan-cache.json'
 $planPct     = $null
 $planCost    = $null
 $planRemMin  = $null

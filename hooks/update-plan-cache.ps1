@@ -1,10 +1,10 @@
-﻿$ErrorActionPreference = 'SilentlyContinue'
+$ErrorActionPreference = 'SilentlyContinue'
 
-# Writes ~/.claude/ran-gauge/plan-cache.json from `ccusage blocks --active --json`.
+# Writes ~/.claude/ran-usginfo/plan-cache.json from `ccusage blocks --active --json`.
 # Designed to run from a Claude Code SessionStart / UserPromptSubmit hook.
 # Cheap: if cache <2min old, skip. Otherwise spawn npx ccusage detached and exit.
 
-$cacheDir  = Join-Path $env:USERPROFILE '.claude\ran-gauge'
+$cacheDir  = Join-Path $env:USERPROFILE '.claude\ran-usginfo'
 $cacheFile = Join-Path $cacheDir 'plan-cache.json'
 $lockFile  = Join-Path $cacheDir '.updating'
 

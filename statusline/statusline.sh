@@ -1,5 +1,5 @@
-﻿#!/usr/bin/env bash
-# ran-gauge ג€” bash version
+#!/usr/bin/env bash
+# ran-usginfo ג€” bash version
 set -u
 
 input="$(cat)"
@@ -42,7 +42,7 @@ if [ "$ctx_tokens" -gt 0 ]; then
 fi
 
 # Plan usage from cache
-cache_dir="${HOME}/.claude/ran-gauge"
+cache_dir="${HOME}/.claude/ran-usginfo"
 cache_file="${cache_dir}/plan-cache.json"
 plan_pct=""
 plan_cost=""
