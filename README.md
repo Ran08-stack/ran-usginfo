@@ -1,9 +1,9 @@
-# cc-statusline-plus
+﻿# ran-gauge
 
-A Claude Code statusline that shows **both** the current conversation's **context %** *and* your **5-hour plan-usage %** in one bar — refreshed automatically via a SessionStart hook.
+A Claude Code statusline that shows **both** the current conversation's **context %** *and* your **5-hour plan-usage %** in one bar ג€” refreshed automatically via a SessionStart hook.
 
 ```
-◆ Opus 4.7 │ 📁 mechinet │ ⎇ main ● │ ◷ ███████░░░ 71% (143.1k/200k) │ ⚡ ████░░░░░░ 42% →68% ($10.42) · 2h17m left
+ג—† Opus 4.7 ג”‚ נ“ mechinet ג”‚ ג‡ main ג— ג”‚ ג—· ג–ˆג–ˆג–ˆג–ˆג–ˆג–ˆג–ˆג–‘ג–‘ג–‘ 71% (143.1k/200k) ג”‚ ג¡ ג–ˆג–ˆג–ˆג–ˆג–‘ג–‘ג–‘ג–‘ג–‘ג–‘ 42% ג†’68% ($10.42) ֲ· 2h17m left
                                           ^^ context window                ^^ 5h block usage (projection in dim)
 ```
 
@@ -24,11 +24,11 @@ Existing statuslines show context %. `ccusage` shows plan usage in a separate co
 - On macOS/Linux: `jq` and `bash`
 - On Windows: PowerShell 5.1+ (built in)
 
-### Option A — as a Claude Code plugin (recommended)
+### Option A ג€” as a Claude Code plugin (recommended)
 
 ```bash
 # from a Claude Code prompt:
-/plugin install TheD3rkPanda/cc-statusline-plus
+/plugin install TheD3rkPanda/ran-gauge
 ```
 
 Then set your statusline in `~/.claude/settings.json`:
@@ -53,23 +53,23 @@ Then set your statusline in `~/.claude/settings.json`:
 }
 ```
 
-### Option B — manual
+### Option B ג€” manual
 
 ```bash
-git clone https://github.com/TheD3rkPanda/cc-statusline-plus ~/.cc-statusline-plus
+git clone https://github.com/TheD3rkPanda/ran-gauge ~/.ran-gauge
 ```
 
 Then point `statusLine.command` at the full path of `statusline.ps1` or `statusline.sh`, and add the hook entries from `hooks/hooks.json` to your `~/.claude/settings.json`.
 
 ## Configure
 
-Create `~/.claude/cc-statusline-plus/config.json` to override the 5h block budget (default: `$25` — tune to your plan):
+Create `~/.claude/ran-gauge/config.json` to override the 5h block budget (default: `$25` ג€” tune to your plan):
 
 ```json
 { "budgetUSD": 35 }
 ```
 
-The cache file lives at `~/.claude/cc-statusline-plus/plan-cache.json` and is refreshed by the hook every ~2 minutes max.
+The cache file lives at `~/.claude/ran-gauge/plan-cache.json` and is refreshed by the hook every ~2 minutes max.
 
 ## How it works
 
@@ -84,7 +84,7 @@ No network calls happen on the hot path. The hook does the heavy lifting on sess
 ## Roadmap
 
 - [ ] Weekly usage % (Claude Max weekly cap)
-- [ ] Burn rate arrow (↑↓)
+- [ ] Burn rate arrow (ג†‘ג†“)
 - [ ] Hebrew / RTL label option
 - [ ] Configurable bar style (blocks, braille, dots)
 

@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# cc-statusline-plus — bash version
+﻿#!/usr/bin/env bash
+# ran-gauge ג€” bash version
 set -u
 
 input="$(cat)"
@@ -42,7 +42,7 @@ if [ "$ctx_tokens" -gt 0 ]; then
 fi
 
 # Plan usage from cache
-cache_dir="${HOME}/.claude/cc-statusline-plus"
+cache_dir="${HOME}/.claude/ran-gauge"
 cache_file="${cache_dir}/plan-cache.json"
 plan_pct=""
 plan_cost=""
@@ -69,8 +69,8 @@ make_bar() {
   local pct="$1" cells=10 filled empty bar=""
   filled=$(( pct / 10 )); [ "$filled" -gt "$cells" ] && filled="$cells"
   empty=$(( cells - filled ))
-  for _ in $(seq 1 "$filled"); do bar="${bar}█"; done
-  for _ in $(seq 1 "$empty"); do bar="${bar}░"; done
+  for _ in $(seq 1 "$filled"); do bar="${bar}ג–ˆ"; done
+  for _ in $(seq 1 "$empty"); do bar="${bar}ג–‘"; done
   printf '%s' "$bar"
 }
 fmt_k() {
@@ -87,20 +87,20 @@ bar_color() {
 ESC=$'\033'
 cyan="${ESC}[36m"; grn="${ESC}[32m"; ylw="${ESC}[33m"; red="${ESC}[31m"
 dim="${ESC}[2m"; bold="${ESC}[1m"; rst="${ESC}[0m"
-sep=" ${dim}│${rst} "
+sep=" ${dim}ג”‚${rst} "
 
-out="${bold}${cyan}◆ ${model}${rst}"
-out="${out}${sep}${grn}📁 ${proj}${rst}"
+out="${bold}${cyan}ג—† ${model}${rst}"
+out="${out}${sep}${grn}נ“ ${proj}${rst}"
 if [ -n "$branch" ]; then
-  bp="${ylw}⎇ ${branch}${rst}"
-  [ "$dirty" -eq 1 ] && bp="${bp} ${red}●${rst}"
+  bp="${ylw}ג‡ ${branch}${rst}"
+  [ "$dirty" -eq 1 ] && bp="${bp} ${red}ג—${rst}"
   out="${out}${sep}${bp}"
 fi
 
 ctx_bar="$(make_bar "$ctx_pct")"
 ctx_col="$(bar_color "$ctx_pct")"
 tok_str="$(fmt_k "$ctx_tokens")/$(fmt_k "$ctx_limit")"
-out="${out}${sep}${dim}◷${rst} ${ctx_col}${ctx_bar}${rst} ${bold}${ctx_pct}%${rst} ${dim}(${tok_str})${rst}"
+out="${out}${sep}${dim}ג—·${rst} ${ctx_col}${ctx_bar}${rst} ${bold}${ctx_pct}%${rst} ${dim}(${tok_str})${rst}"
 
 if [ -n "$plan_pct" ]; then
   plan_bar="$(make_bar "$plan_pct")"
@@ -109,13 +109,13 @@ if [ -n "$plan_pct" ]; then
   rem_str=""
   if [ -n "$plan_rem" ] && [ "$plan_rem" -gt 0 ] 2>/dev/null; then
     h=$(( plan_rem / 60 )); m=$(( plan_rem % 60 ))
-    rem_str=" ${dim}· ${h}h${m}m left${rst}"
+    rem_str=" ${dim}ֲ· ${h}h${m}m left${rst}"
   fi
   proj_str=""
   if [ -n "$plan_proj_pct" ] && [ "$plan_proj_pct" -gt "$plan_pct" ] 2>/dev/null; then
-    proj_str=" ${dim}→${plan_proj_pct}%${rst}"
+    proj_str=" ${dim}ג†’${plan_proj_pct}%${rst}"
   fi
-  out="${out}${sep}${dim}⚡${rst} ${plan_col}${plan_bar}${rst} ${bold}${plan_pct}%${rst}${proj_str} ${dim}(${cost_str})${rst}${rem_str}"
+  out="${out}${sep}${dim}ג¡${rst} ${plan_col}${plan_bar}${rst} ${bold}${plan_pct}%${rst}${proj_str} ${dim}(${cost_str})${rst}${rem_str}"
 fi
 
 printf '%s' "$out"

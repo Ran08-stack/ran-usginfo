@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'SilentlyContinue'
+﻿$ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 $OutputEncoding = [System.Text.UTF8Encoding]::new()
 
@@ -58,7 +58,7 @@ if ($ctxTokens -gt 0) {
 }
 
 # ---------- Plan usage from cache (written by hook) ----------
-$cacheFile = Join-Path $env:USERPROFILE '.claude\cc-statusline-plus\plan-cache.json'
+$cacheFile = Join-Path $env:USERPROFILE '.claude\ran-gauge\plan-cache.json'
 $planPct     = $null
 $planCost    = $null
 $planRemMin  = $null
@@ -105,12 +105,12 @@ function Bar-Color($pct) {
 }
 
 # ---------- Render ----------
-$iModel  = [char]0x25C6      # ◆
-$iFolder = [string][char]0xD83D + [string][char]0xDCC1  # 📁
-$iBranch = [char]0x2387      # ⎇
-$iCtx    = [char]0x25F7      # ◷
-$iPlan   = [char]0x26A1      # ⚡
-$iDirty  = [char]0x25CF      # ●
+$iModel  = [char]0x25C6      # ג—†
+$iFolder = [string][char]0xD83D + [string][char]0xDCC1  # נ“
+$iBranch = [char]0x2387      # ג‡
+$iCtx    = [char]0x25F7      # ג—·
+$iPlan   = [char]0x26A1      # ג¡
+$iDirty  = [char]0x25CF      # ג—
 
 $sep = " $dim" + [char]0x2502 + "$rst "
 
@@ -138,11 +138,11 @@ if ($null -ne $planPct) {
   if ($planRemMin -gt 0) {
     $h = [math]::Floor($planRemMin / 60)
     $m = $planRemMin % 60
-    $remStr = " $dim· ${h}h${m}m left$rst"
+    $remStr = " $dimֲ· ${h}h${m}m left$rst"
   }
   $projStr = ''
   if ($null -ne $planProjPct -and $planProjPct -gt $planPct) {
-    $projStr = " $dim→${planProjPct}%$rst"
+    $projStr = " $dimג†’${planProjPct}%$rst"
   }
   $parts += "$dim$iPlan$rst $planCol$planBar$rst $bold${planPct}%$rst$projStr $dim($costStr)$rst$remStr"
 }
