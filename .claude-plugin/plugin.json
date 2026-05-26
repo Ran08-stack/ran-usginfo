@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Claude Code statusline with both context % and plan-usage % (5h block) in one bar. Auto-refreshes via hook.",
   "author": {
-    "name": "TheD3rkPanda"
+    "name": "Ran08-stack"
   },
-  "homepage": "https://github.com/TheD3rkPanda/ran-usginfo",
+  "homepage": "https://github.com/Ran08-stack/ran-usginfo",
   "license": "MIT",
   "keywords": ["claude-code", "statusline", "ccusage", "plan-usage", "context"],
   "hooks": "./hooks/hooks.json"

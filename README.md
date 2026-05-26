@@ -27,7 +27,7 @@ Existing statuslines show context %. `ccusage` shows plan usage in a separate co
 ### Option A — as a Claude Code plugin (recommended)
 
 ```
-/plugin install TheD3rkPanda/ran-usginfo
+/plugin install Ran08-stack/ran-usginfo
 ```
 
 Then add to `~/.claude/settings.json`:
@@ -55,7 +55,7 @@ Then add to `~/.claude/settings.json`:
 ### Option B — manual clone
 
 ```bash
-git clone https://github.com/TheD3rkPanda/ran-usginfo ~/.ran-usginfo
+git clone https://github.com/Ran08-stack/ran-usginfo ~/.ran-usginfo
 ```
 
 Then point `statusLine.command` at the full path of `statusline.ps1` or `statusline.sh`, and add the hook entries from `hooks/hooks.json` to your `~/.claude/settings.json`.
